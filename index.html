@@ -3,12 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>EGE KAYAALP | LGS MASTER V35</title>
+    <title>EGE KAYAALP | LGS MASTER V36</title>
     
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="theme-color" content="#f39c12">
-    <link rel="manifest" id="pwa-manifest">
 
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&family=Montserrat:wght@900&display=swap" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
@@ -17,306 +16,233 @@
 
     <style>
         :root { --numeric: #3498db; --verbal: #f39c12; --focus: #9b59b6; --mola: #2ecc71; --bg: #f4f7f6; --card: #ffffff; --text: #2d3436; }
-        body { font-family: 'Poppins', sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: env(safe-area-inset-top) 15px 15px 15px; display: flex; justify-content: center; }
-        .app-container { width: 100%; max-width: 450px; display: flex; flex-direction: column; gap: 12px; }
-        .card { background: var(--card); border-radius: 20px; padding: 18px; box-shadow: 0 8px 25px rgba(0,0,0,0.04); position: relative; }
         
-        /* Header & Icon Buttons */
-        .top-btns { position: absolute; top: 15px; right: 15px; display: flex; gap: 8px; z-index: 100; }
-        .icon-btn { background: #eee; border: none; padding: 8px 12px; border-radius: 10px; font-size: 0.7rem; font-weight: 800; cursor: pointer; transition: 0.3s; }
-        .icon-btn.active { background: #2ecc71; color: white; }
+        body { 
+            font-family: 'Poppins', sans-serif; 
+            background: var(--bg); 
+            color: var(--text); 
+            margin: 0; 
+            padding: 20px 15px 120px 15px; /* Alttaki buton için boşluk bırakıldı */
+            display: flex; 
+            justify-content: center; 
+        }
 
-        /* Başlık: Tam Turuncu */
-        .user-name { font-family: 'Montserrat'; font-size: 1.6rem; text-align: center; margin: 0; text-transform: uppercase; color: #f39c12 !important; letter-spacing: -0.5px; }
-        .quote { font-size: 0.7rem; font-style: italic; color: #636e72; text-align: center; margin-top: 5px; min-height: 1rem; }
+        .app-container { width: 100%; max-width: 450px; display: flex; flex-direction: column; gap: 15px; }
+        .card { background: var(--card); border-radius: 22px; padding: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); position: relative; }
         
-        /* Zamanlayıcı Ekranı */
-        .timer-display { font-size: 5.5rem; font-weight: 800; text-align: center; margin: 10px 0; font-variant-numeric: tabular-nums; line-height: 1; }
-        
-        /* BAŞLAT BUTONU - ASLA KAYBOLMAZ */
+        /* EGE KAYAALP Turuncu */
+        .user-name { font-family: 'Montserrat'; font-size: 1.8rem; text-align: center; margin: 0; color: #f39c12 !important; text-transform: uppercase; }
+        .quote { font-size: 0.75rem; color: #95a5a6; text-align: center; margin-top: 5px; font-style: italic; }
+
+        /* Timer Ekranı */
+        .timer-display { font-size: 5.5rem; font-weight: 800; text-align: center; margin: 10px 0; font-variant-numeric: tabular-nums; letter-spacing: -2px; }
+        .mode-indicator { background: #f1f2f6; padding: 5px 15px; border-radius: 20px; font-size: 0.7rem; font-weight: 800; display: inline-block; margin-bottom: 10px; border: 2px solid var(--numeric); }
+
+        /* YENİ: SABİT ALT BUTON (ASLA KAYBOLMAZ) */
+        .action-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            padding: 20px;
+            box-shadow: 0 -10px 30px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: center;
+            z-index: 9999;
+            border-top-left-radius: 30px;
+            border-top-right-radius: 30px;
+        }
+
         .main-btn { 
-            width: 100%; 
-            height: 65px;
-            background: var(--numeric);
+            width: 100%;
+            max-width: 400px;
+            height: 70px;
+            background: #f39c12; /* Başlangıç rengi */
             color: white; 
             border: none; 
-            border-radius: 18px; 
-            font-size: 1.3rem; 
-            font-weight: 800; 
-            cursor: pointer; 
-            text-transform: uppercase; 
+            border-radius: 20px; 
+            font-size: 1.5rem; 
+            font-weight: 900; 
+            text-transform: uppercase;
+            box-shadow: 0 8px 25px rgba(243, 156, 18, 0.4);
+            cursor: pointer;
             display: flex !important;
-            align-items: center; 
+            align-items: center;
             justify-content: center;
-            box-shadow: 0 6px 20px rgba(0,0,0,0.1);
-            margin-top: 10px;
-            visibility: visible !important;
-            opacity: 1 !important;
+            transition: 0.3s;
         }
-        .main-btn:active { transform: scale(0.96); }
 
         /* Mod Butonları */
-        .mode-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 15px; }
-        .mode-btn { background: #f1f2f6; border: none; padding: 12px 2px; border-radius: 12px; cursor: pointer; font-size: 0.65rem; font-weight: 800; color: #a4b0be; text-transform: uppercase; }
+        .mode-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 10px 0; }
+        .mode-btn { background: #eee; border: none; padding: 12px 5px; border-radius: 12px; font-size: 0.65rem; font-weight: 800; color: #7f8c8d; cursor: pointer; text-transform: uppercase; }
         .mode-btn.active.num { background: var(--numeric); color: white; }
         .mode-btn.active.ver { background: var(--verbal); color: white; }
         .mode-btn.active.foc { background: var(--focus); color: white; }
         .mode-btn.active.brk { background: var(--mola); color: white; }
-        
-        .mode-indicator { text-align: center; font-size: 0.75rem; font-weight: 800; padding: 4px 15px; border-bottom: 3px solid var(--numeric); display: inline-block; text-transform: uppercase; margin-bottom: 10px; }
 
-        /* İstatistik Paneli */
-        .dash-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-        .dash-item { background: #f8f9fa; padding: 12px 2px; border-radius: 15px; text-align: center; border: 1px solid rgba(0,0,0,0.02); }
-        .dash-val { display: block; font-weight: 800; font-size: 0.9rem; }
-        .dash-label { font-size: 0.55rem; color: #999; font-weight: 700; text-transform: uppercase; display: block; }
+        /* Dashboard & Diğerleri */
+        .dash-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+        .dash-item { background: #f8f9fa; padding: 10px; border-radius: 15px; text-align: center; }
+        .dash-label { font-size: 0.55rem; color: #95a5a6; display: block; font-weight: 700; }
+        .dash-val { font-size: 0.9rem; font-weight: 800; display: block; }
+
+        /* Soru Modalı */
+        #q-modal { position: fixed; inset: 0; background: rgba(0,0,0,0.9); display: none; align-items: center; justify-content: center; z-index: 10000; padding: 20px; backdrop-filter: blur(10px); }
+        .modal-content { background: white; padding: 30px; border-radius: 30px; width: 100%; max-width: 320px; text-align: center; }
+        .q-input { width: 100%; padding: 15px; margin: 20px 0; border-radius: 15px; border: 2px solid #eee; font-size: 2rem; text-align: center; outline: none; }
 
         /* Takvim */
-        .calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin-top: 10px; }
-        .cal-day { font-size: 0.6rem; text-align: center; padding: 6px 0; background: #f9f9f9; border-radius: 6px; color: #dfe6e9; font-weight: 700; }
-        .cal-day.work { background: #e3f2fd; color: var(--numeric); border: 1px solid #bbdefb; }
-        .cal-day.today { border: 1px solid #f39c12; color: #f39c12; font-weight: 900; }
+        .calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; margin-top: 10px; }
+        .cal-day { font-size: 0.6rem; text-align: center; padding: 8px 0; background: #f9f9f9; border-radius: 8px; color: #bdc3c7; }
+        .cal-day.work { background: #e3f2fd; color: #3498db; font-weight: 800; }
+        .cal-day.today { border: 2px solid #f39c12; color: #f39c12; font-weight: 900; }
 
-        /* Soru Giriş Modalı */
-        #q-modal { position: fixed; inset: 0; background: rgba(0,0,0,0.85); display: none; align-items: center; justify-content: center; z-index: 1000; padding: 20px; backdrop-filter: blur(8px); }
-        .modal-content { background: white; padding: 30px; border-radius: 25px; width: 100%; max-width: 320px; text-align: center; }
-        .q-input { width: 100%; padding: 15px; margin: 20px 0; border-radius: 15px; border: 2px solid #eee; text-align: center; font-size: 2rem; font-weight: bold; outline: none; box-sizing: border-box; }
-        
-        .todo-item { display: flex; align-items: center; gap: 10px; background: #f8f9fa; padding: 12px; border-radius: 12px; margin-bottom: 6px; font-size: 0.85rem; }
+        .todo-item { display: flex; align-items: center; gap: 10px; background: #f8f9fa; padding: 12px; border-radius: 12px; margin-bottom: 8px; }
     </style>
 </head>
 <body>
 
     <div id="q-modal">
         <div class="modal-content">
-            <h3 style="margin:0" id="modal-title">Oturum Tamam!</h3>
-            <p id="q-modal-desc" style="font-size:0.9rem; color:#666; margin-top:10px">Harika! Kaç soru çözdün?</p>
+            <h2 id="modal-title">Harika Ege!</h2>
+            <p>Kaç soru çözdün?</p>
             <input type="number" id="q-count" class="q-input" placeholder="0" inputmode="numeric">
-            <button onclick="submitQuestions()" class="main-btn" id="modal-submit-btn" style="background:var(--numeric)">VERİYİ KAYDET</button>
+            <button onclick="submitQuestions()" class="main-btn" style="height:60px">KAYDET</button>
         </div>
     </div>
 
     <div class="app-container">
         <div class="card">
-            <div class="top-btns">
-                <button class="icon-btn" id="cloud-btn" onclick="toggleSyncPanel()">☁️</button>
-                <button class="icon-btn" id="lang-btn" onclick="toggleLang()">EN</button>
-            </div>
             <h1 class="user-name">EGE KAYAALP</h1>
-            <div id="quote-text" class="quote">"Geçmişini analiz et, geleceğini inşa et."</div>
-            
-            <div id="sync-panel" style="display:none; margin-top:15px; border-top:1px solid #eee; padding-top:15px;">
-                <input type="password" id="sync-key" style="width:100%; padding:12px; border-radius:10px; border:1px solid #ddd; margin-bottom:10px; box-sizing:border-box" placeholder="Gizli Sync ID Girin...">
-                <button onclick="connectCloud()" class="icon-btn" style="width:100%; background:var(--numeric); color:white; margin-bottom:10px; padding:12px;">BULUTA BAĞLAN</button>
-                <button onclick="confirmDeleteAll()" class="icon-btn" style="width:100%; background:#ff7675; color:white">TÜM VERİLERİ SIFIRLA</button>
-            </div>
+            <p id="quote-text" class="quote">"Gelecek, bugünden hazırlananlara aittir."</p>
         </div>
 
         <div class="card" style="text-align:center">
             <div id="mode-display" class="mode-indicator">SAYISAL OTURUMU</div>
             <div class="timer-display" id="timer">80:00</div>
-            <button class="main-btn" id="start-btn" onclick="toggleTimer()">BAŞLAT</button>
-        </div>
-
-        <div class="card">
+            
             <div class="mode-grid">
-                <button class="mode-btn active num" id="m-num" onclick="setMode(80, 'NUM', this)">Sayısal</button>
-                <button class="mode-btn ver" id="m-ver" onclick="setMode(75, 'VER', this)">Sözel</button>
-                <button class="mode-btn foc" id="m-foc" onclick="setMode(25, 'FOC', this)">Odak</button>
-                <button class="mode-btn brk" id="m-brk" onclick="setMode(5, 'BRK', this)">Mola</button>
-            </div>
-            <div style="display:flex; gap:10px;">
-                <input type="number" id="custom-min" style="width:70px; border-radius:12px; border:1px solid #ddd; padding:10px; text-align:center; font-weight:bold" placeholder="Dk">
-                <button onclick="setCustom()" id="btn-custom" style="background:#2d3436; color:white; border:none; border-radius:12px; font-size:0.75rem; font-weight:800; flex:1; cursor:pointer">AYARLA</button>
+                <button class="mode-btn active num" onclick="setMode(80, 'NUM', this)">Sayısal</button>
+                <button class="mode-btn ver" onclick="setMode(75, 'VER', this)">Sözel</button>
+                <button class="mode-btn foc" onclick="setMode(25, 'FOC', this)">Odak</button>
+                <button class="mode-btn brk" onclick="setMode(5, 'BRK', this)">Mola</button>
             </div>
         </div>
 
         <div class="card">
-            <div style="font-size:0.75rem; font-weight:800; margin-bottom:12px; color:#3498db" id="lbl-dash-title">BUGÜNKÜ PERFORMANSIN</div>
+            <div style="font-size:0.75rem; font-weight:800; margin-bottom:12px; color:#3498db" id="lbl-dash">BUGÜNKÜ PERFORMANSIN</div>
             <div class="dash-grid">
-                <div class="dash-item" style="border-left: 3px solid var(--numeric)"><span class="dash-label">Sayısal</span><span class="dash-val" id="today-num">0d</span></div>
+                <div class="dash-item"><span class="dash-label">Sayısal</span><span class="dash-val" id="today-num">0d</span></div>
                 <div class="dash-item"><span class="dash-label">Soru</span><span class="dash-val" id="today-q-num">0</span></div>
                 <div class="dash-item"><span class="dash-label">Hız</span><span class="dash-val" id="today-speed-num">0s</span></div>
-                <div class="dash-item" style="border-left: 3px solid var(--verbal)"><span class="dash-label">Sözel</span><span class="dash-val" id="today-ver">0d</span></div>
+                <div class="dash-item"><span class="dash-label">Sözel</span><span class="dash-val" id="today-ver">0d</span></div>
                 <div class="dash-item"><span class="dash-label">Soru</span><span class="dash-val" id="today-q-ver">0</span></div>
                 <div class="dash-item"><span class="dash-label">Hız</span><span class="dash-val" id="today-speed-ver">0s</span></div>
-                <div class="dash-item"><span class="dash-label">Odak</span><span class="dash-val" id="today-foc">0d</span></div>
-                <div class="dash-item"><span class="dash-label">Mola</span><span class="dash-val" id="today-brk">0d</span></div>
-                <div class="dash-item"><span class="dash-label">Seri</span><span class="dash-val" id="streak">0</span></div>
             </div>
         </div>
 
         <div class="card">
-            <span style="font-weight:800; font-size:0.75rem;" id="lbl-weekly">Haftalık Gelişim</span>
-            <div style="height:150px; margin-top:10px;"><canvas id="chart"></canvas></div>
+            <div style="height:150px;"><canvas id="chart"></canvas></div>
         </div>
 
         <div class="card">
-            <div style="font-size:0.75rem; font-weight:800; margin-bottom:12px;" id="lbl-cal">ÇALIŞMA TAKVİMİ</div>
+            <div style="font-size:0.7rem; font-weight:800; margin-bottom:10px">ÇALIŞMA TAKVİMİ</div>
             <div class="calendar-grid" id="calendar-body"></div>
         </div>
 
         <div class="card">
-            <div style="display:flex; gap:8px; margin-bottom:10px;">
-                <input type="text" id="task-in" style="flex:1; border:none; background:#f8f9fa; padding:12px; border-radius:12px; outline:none" placeholder="Bugünkü hedefin...">
-                <button onclick="addTask()" style="background:var(--numeric); border:none; color:white; width:45px; border-radius:12px; font-weight:bold; cursor:pointer">+</button>
+            <div style="display:flex; gap:10px; margin-bottom:10px;">
+                <input type="text" id="task-in" style="flex:1; border:none; background:#f1f2f6; padding:12px; border-radius:12px" placeholder="Yeni hedef...">
+                <button onclick="addTask()" style="background:#3498db; color:white; border:none; padding:10px 20px; border-radius:12px; font-weight:bold">+</button>
             </div>
             <div id="task-list"></div>
         </div>
     </div>
 
+    <div class="action-bar">
+        <button class="main-btn" id="start-btn" onclick="toggleTimer()">BAŞLAT</button>
+    </div>
+
     <script>
-        // PWA Yapılandırması
-        const manifest = { "name": "Ege LGS V35", "short_name": "LGS35", "start_url": ".", "display": "standalone", "background_color": "#f4f7f6", "theme_color": "#f39c12" };
-        document.querySelector('#pwa-manifest').setAttribute('href', 'data:application/json;base64,' + btoa(JSON.stringify(manifest)));
-
-        // Firebase Başlatma
-        const firebaseConfig = { apiKey: "AIzaSy...", databaseURL: "https://ege-lgs-default-rtdb.firebaseio.com" };
-        firebase.initializeApp(firebaseConfig);
-        let cloudRef = null;
-
-        // Veritabanı ve Durum Yönetimi
-        let db = JSON.parse(localStorage.getItem('ege_v35_db')) || { num: {}, ver: {}, foc: {}, brk: {}, q_num: {}, q_ver: {}, tasks: [], streak: 0, lastDate: "" };
-        let currentLang = localStorage.getItem('ege_lang') || 'TR';
-        let timeLeft = 80 * 60, isRunning = false, timerId = null, endTime = null, myChart = null, curMins = 80, selectedCat = 'NUM';
-
-        const langData = {
-            'EN': { dash_title: "TODAY'S PERFORMANCE", quote: '"Analyze your past, build your future."', num: 'Numeric', ver: 'Verbal', foc: 'Focus', brk: 'Break', custom: 'SET', start: 'START', stop: 'STOP', modal_t: 'Session Complete!', save: 'SAVE DATA', placeholder: 'Daily target...', weekly: 'Weekly Progress', cal: 'STUDY CALENDAR' },
-            'TR': { dash_title: "BUGÜNKÜ PERFORMANSIN", quote: '"Geçmişini analiz et, geleceğini inşa et."', num: 'Sayısal', ver: 'Sözel', foc: 'Odak', brk: 'Mola', custom: 'AYARLA', start: 'BAŞLAT', stop: 'DURDUR', modal_t: 'Oturum Tamam!', save: 'VERİYİ KAYDET', placeholder: 'Bugünkü hedefin...', weekly: 'Haftalık Gelişim', cal: 'ÇALIŞMA TAKVİMİ' }
-        };
+        let db = JSON.parse(localStorage.getItem('ege_v36_db')) || { num: {}, ver: {}, foc: {}, brk: {}, q_num: {}, q_ver: {}, tasks: [], streak: 0 };
+        let timeLeft = 80 * 60, isRunning = false, timerId = null, endTime = null, curMins = 80, selectedCat = 'NUM', myChart = null;
 
         function getToday() { return new Date().toLocaleDateString('sv-SE'); }
 
-        // Havalimanı Anons Sesi (Airport Chime)
         function playChime() {
-            try {
-                const ctx = new (window.AudioContext || window.webkitAudioContext)();
-                const playNote = (f, s, d) => {
-                    const o = ctx.createOscillator(); const g = ctx.createGain();
-                    o.type = 'triangle'; o.frequency.setValueAtTime(f, s);
-                    g.gain.setValueAtTime(0, s); g.gain.linearRampToValueAtTime(0.3, s + 0.1);
-                    g.gain.exponentialRampToValueAtTime(0.01, s + d);
-                    o.connect(g); g.connect(ctx.destination);
-                    o.start(s); o.stop(s + d);
-                };
-                playNote(554.37, ctx.currentTime, 1.0); // Ding
-                playNote(440.00, ctx.currentTime + 0.6, 1.0); // Dong
-                if ("Notification" in window && Notification.permission === "granted") {
-                    new Notification("LGS Master", { body: "Oturum Tamamlandı! Tebrikler Ege." });
-                }
-            } catch(e) { console.log("Audio play error"); }
+            const ctx = new (window.AudioContext || window.webkitAudioContext)();
+            const play = (f, s, d) => {
+                const o = ctx.createOscillator(); const g = ctx.createGain();
+                o.type = 'triangle'; o.frequency.setValueAtTime(f, s);
+                g.gain.setValueAtTime(0, s); g.gain.linearRampToValueAtTime(0.3, s + 0.1);
+                g.gain.exponentialRampToValueAtTime(0.01, s + d);
+                o.connect(g); g.connect(ctx.destination);
+                o.start(s); o.stop(s + d);
+            };
+            play(554.37, ctx.currentTime, 0.8); play(440.00, ctx.currentTime + 0.5, 0.8);
         }
 
-        // Zamanlayıcıyı Başlat/Durdur
         function toggleTimer() {
             const btn = document.getElementById('start-btn');
             if (isRunning) {
                 isRunning = false; clearInterval(timerId);
                 timeLeft = Math.max(0, Math.round((endTime - Date.now()) / 1000));
-                btn.textContent = langData[currentLang].start;
+                btn.textContent = "DEVAM ET";
             } else {
                 isRunning = true; endTime = Date.now() + (timeLeft * 1000);
                 timerId = setInterval(() => {
                     timeLeft = Math.max(0, Math.round((endTime - Date.now()) / 1000));
                     document.getElementById('timer').textContent = `${Math.floor(timeLeft/60).toString().padStart(2,'0')}:${(timeLeft%60).toString().padStart(2,'0')}`;
                     if (timeLeft <= 0) { clearInterval(timerId); isRunning = false; finish(); }
-                }, 250);
-                btn.textContent = langData[currentLang].stop;
+                }, 200);
+                btn.textContent = "DURAKLAT";
             }
         }
 
-        // Oturum Bitince Verileri İşle
         function finish() {
             const day = getToday();
-            if (selectedCat === 'NUM') db.num[day] = (db.num[day] || 0) + curMins;
-            else if (selectedCat === 'VER') db.ver[day] = (db.ver[day] || 0) + curMins;
-            else if (selectedCat === 'FOC') db.foc[day] = (db.foc[day] || 0) + curMins;
-            else if (selectedCat === 'BRK') db.brk[day] = (db.brk[day] || 0) + curMins;
-            
-            if (selectedCat !== 'BRK' && db.lastDate !== day) { db.streak = (db.streak || 0) + 1; db.lastDate = day; }
+            db[selectedCat.toLowerCase()][day] = (db[selectedCat.toLowerCase()][day] || 0) + curMins;
             save(); playChime();
-            
-            if(selectedCat === 'NUM' || selectedCat === 'VER') {
-                document.getElementById('q-modal').style.display = 'flex';
-                document.getElementById('q-count').focus();
-            } else { resetTimer(); }
+            if(selectedCat === 'NUM' || selectedCat === 'VER') document.getElementById('q-modal').style.display = 'flex';
+            else resetTimer();
         }
 
-        // Soru Sayısını Kaydet
         function submitQuestions() {
             const day = getToday();
             const val = parseInt(document.getElementById('q-count').value) || 0;
-            if (selectedCat === 'NUM') db.q_num[day] = (db.q_num[day] || 0) + val;
-            if (selectedCat === 'VER') db.q_ver[day] = (db.q_ver[day] || 0) + val;
+            db['q_' + selectedCat.toLowerCase()][day] = (db['q_' + selectedCat.toLowerCase()][day] || 0) + val;
             document.getElementById('q-modal').style.display = 'none';
             document.getElementById('q-count').value = '';
             save(); resetTimer();
         }
 
-        // Çalışma Modu Ayarla
         function setMode(mins, cat, btn) {
             isRunning = false; clearInterval(timerId);
             timeLeft = mins * 60; curMins = mins; selectedCat = cat;
             document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active', 'num', 'ver', 'foc', 'brk'));
             btn.classList.add('active', cat.toLowerCase());
             
-            const color = `var(--${cat.toLowerCase() === 'brk' ? 'mola' : cat.toLowerCase()})`;
-            const startBtn = document.getElementById('start-btn');
-            startBtn.style.background = color;
-            startBtn.textContent = langData[currentLang].start;
-            
-            const modeDisp = document.getElementById('mode-display');
-            modeDisp.style.borderColor = color;
-            modeDisp.textContent = langData[currentLang][cat.toLowerCase()].toUpperCase() + (currentLang === 'TR' ? " OTURUMU" : " SESSION");
-            
+            const color = getComputedStyle(document.documentElement).getPropertyValue('--' + cat.toLowerCase()).trim();
+            document.getElementById('start-btn').style.background = color;
+            document.getElementById('start-btn').style.boxShadow = `0 8px 25px ${color}66`;
+            document.getElementById('start-btn').textContent = "BAŞLAT";
+            document.getElementById('mode-display').style.borderColor = color;
+            document.getElementById('mode-display').textContent = cat === 'NUM' ? "SAYISAL OTURUMU" : cat === 'VER' ? "SÖZEL OTURUMU" : cat === 'FOC' ? "ODAKLANMA" : "MOLA";
             document.getElementById('timer').textContent = `${mins.toString().padStart(2,'0')}:00`;
-        }
-
-        // Özel Süre Ayarla
-        function setCustom() {
-            const val = parseInt(document.getElementById('custom-min').value);
-            if(val > 0) { timeLeft = val * 60; curMins = val; document.getElementById('timer').textContent = `${val.toString().padStart(2,'0')}:00`; }
         }
 
         function resetTimer() { const b = document.querySelector('.mode-btn.active'); if(b) b.click(); }
 
-        // Bulut Senkronizasyon İşlemleri
-        function toggleSyncPanel() { const p = document.getElementById('sync-panel'); p.style.display = p.style.display === 'block' ? 'none' : 'block'; }
-        function connectCloud() {
-            const key = document.getElementById('sync-key').value.trim();
-            if (key.length < 4) return;
-            localStorage.setItem('ege_sync_id', key);
-            cloudRef = firebase.database().ref('users/' + btoa(key));
-            cloudRef.on('value', (snap) => {
-                if (snap.exists()) { db = snap.val(); save(false); }
-                else { save(true); }
-                document.getElementById('cloud-btn').classList.add('active');
-                toggleSyncPanel();
-            });
-        }
-        function confirmDeleteAll() { if (confirm("Kalıcı olarak silinsin mi?")) { db = { num: {}, ver: {}, foc: {}, brk: {}, q_num: {}, q_ver: {}, tasks: [], streak: 0, lastDate: "" }; save(true); } }
+        function save() { localStorage.setItem('ege_v36_db', JSON.stringify(db)); updateUI(); }
 
-        function save(toCloud = true) {
-            localStorage.setItem('ege_v35_db', JSON.stringify(db));
-            if (toCloud && cloudRef) cloudRef.set(db);
-            updateUI();
-        }
-
-        // Arayüzü Güncelle
         function updateUI() {
             const day = getToday();
-            const tN = db.num[day] || 0, tV = db.ver[day] || 0;
-            const qN = db.q_num[day] || 0, qV = db.q_ver[day] || 0;
-            document.getElementById('today-num').textContent = tN + "d";
-            document.getElementById('today-ver').textContent = tV + "d";
-            document.getElementById('today-foc').textContent = (db.foc[day] || 0) + "d";
-            document.getElementById('today-brk').textContent = (db.brk[day] || 0) + "d";
-            document.getElementById('today-q-num').textContent = qN;
-            document.getElementById('today-q-ver').textContent = qV;
-            document.getElementById('streak').textContent = db.streak || 0;
-            document.getElementById('today-speed-num').textContent = qN > 0 ? ((tN * 60) / qN).toFixed(0) + "s" : "0s";
-            document.getElementById('today-speed-ver').textContent = qV > 0 ? ((tV * 60) / qV).toFixed(0) + "s" : "0s";
-
+            document.getElementById('today-num').textContent = (db.num[day] || 0) + "d";
+            document.getElementById('today-ver').textContent = (db.ver[day] || 0) + "d";
+            document.getElementById('today-q-num').textContent = db.q_num[day] || 0;
+            document.getElementById('today-q-ver').textContent = db.q_ver[day] || 0;
+            
             const list = document.getElementById('task-list'); list.innerHTML = '';
             (db.tasks || []).forEach((t, i) => {
                 const d = document.createElement('div'); d.className = 'todo-item';
@@ -326,54 +252,35 @@
             drawChart(); renderCalendar();
         }
 
-        // Takvimi Oluştur
         function renderCalendar() {
             const body = document.getElementById('calendar-body'); body.innerHTML = '';
             const now = new Date(); const todayKey = getToday();
-            const daysInMonth = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
-            for(let i=1; i<=daysInMonth; i++) {
+            for(let i=1; i<=31; i++) {
                 const k = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(i).padStart(2, '0');
-                const hasData = (db.num && db.num[k]) || (db.ver && db.ver[k]);
+                const hasData = db.num[k] || db.ver[k];
                 const el = document.createElement('div'); el.className = `cal-day ${hasData ? 'work' : ''} ${k === todayKey ? 'today' : ''}`; el.textContent = i;
                 body.appendChild(el);
             }
         }
 
-        // Grafik Çiz
         function drawChart() {
             const ctx = document.getElementById('chart').getContext('2d');
             const labels = [], nD = [], vD = [];
             for(let i=6; i>=0; i--) {
                 const d = new Date(); d.setDate(d.getDate()-i); const k = d.toLocaleDateString('sv-SE');
-                labels.push(d.toLocaleDateString(currentLang === 'EN' ? 'en-US' : 'tr-TR', {weekday:'short'}));
+                labels.push(d.toLocaleDateString('tr-TR', {weekday:'short'}));
                 nD.push(db.num[k]||0); vD.push(db.ver[k]||0);
             }
             if(myChart) myChart.destroy();
             myChart = new Chart(ctx, {
-                type: 'bar', data: { labels, datasets: [{ label: 'Num', data: nD, backgroundColor: '#3498db', borderRadius: 4 }, { label: 'Ver', data: vD, backgroundColor: '#f39c12', borderRadius: 4 }]},
-                options: { maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { display: false }, x: { grid: { display: false }, ticks: { font: { size: 8 } } } } }
+                type: 'bar', data: { labels, datasets: [{ label: 'N', data: nD, backgroundColor: '#3498db', borderRadius: 5 }, { label: 'V', data: vD, backgroundColor: '#f39c12', borderRadius: 5 }]},
+                options: { maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { display: false }, x: { grid: { display: false } } } }
             });
         }
 
-        // Hedef Ekleme
-        function addTask() { const inp = document.getElementById('task-in'); if(inp.value) { if(!db.tasks) db.tasks = []; db.tasks.push({txt: inp.value, done: false}); save(); inp.value = ''; } }
-        
-        // Dil Değiştirme
-        function toggleLang() { currentLang = currentLang === 'EN' ? 'TR' : 'EN'; localStorage.setItem('ege_lang', currentLang); updateLangUI(); }
-        function updateLangUI() {
-            const l = langData[currentLang]; document.getElementById('lang-btn').textContent = currentLang === 'EN' ? 'TR' : 'EN';
-            document.getElementById('quote-text').textContent = l.quote; document.getElementById('btn-custom').textContent = l.custom;
-            document.getElementById('lbl-dash-title').textContent = l.dash_title; document.getElementById('lbl-cal').textContent = l.cal;
-            document.getElementById('lbl-weekly').textContent = l.weekly; document.getElementById('task-in').placeholder = l.placeholder;
-            document.getElementById('modal-title').textContent = l.modal_t; document.getElementById('modal-submit-btn').textContent = l.save;
-            resetTimer();
-        }
+        function addTask() { const inp = document.getElementById('task-in'); if(inp.value) { db.tasks.push({txt: inp.value, done: false}); save(); inp.value = ''; } }
 
-        // Başlangıç İzinleri ve Ayarları
-        if ("Notification" in window) Notification.requestPermission();
-        const savedKey = localStorage.getItem('ege_sync_id');
-        if (savedKey) { document.getElementById('sync-key').value = savedKey; connectCloud(); }
-        updateLangUI();
+        updateUI();
     </script>
 </body>
 </html>
